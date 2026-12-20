@@ -3,8 +3,9 @@
 #include <fstream>
 #include <filesystem>
 
-#include "src/helper.hpp"
-#include "lib/json.hpp"
+#include "src/helper.hpp" // Get this from Backend of the Renderer
+#include "nlohmann/json.hpp" // Engine uses the Modern JSON for C++ in Backen
+                             // You should download it from official site
 
 using json = nlohmann::ordered_json;
 
