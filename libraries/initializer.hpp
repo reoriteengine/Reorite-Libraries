@@ -5,7 +5,7 @@
 #include <fstream>
 #include <string>
 
-#include "src/helper.hpp"
+#include "src/helper.hpp" // Get this from Backend of the renderer
 
 class ReoriteInit{
 protected:
