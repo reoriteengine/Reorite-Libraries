@@ -3,7 +3,7 @@
 #define SDL_MAIN_HANDLED
 #include <SDL2/SDL.h>
 #include <cmath>
-#include "src/helper.hpp"
+#include "src/helper.hpp" // Get this from Backend from the renderer
 
 namespace Reorite{
     class Draw{ /* List of Drawing Tools for Renderer */
