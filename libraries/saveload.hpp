@@ -1,0 +1,64 @@
+#pragma once
+
+#include <fstream>
+#include <filesystem>
+
+#include "src/helper.hpp"
+#include "lib/json.hpp"
+
+using json = nlohmann::ordered_json;
+
+namespace ReoriteSystem{
+    static bool CreateDir(std::filesystem::path path = "Reorite"){
+        std::error_code mkdir;
+        std::string er;
+        std::filesystem::create_directories(path, mkdir);
+        if(mkdir){
+            er = mkdir.message();
+            Reorite::msgBoxA(er.c_str(), WARNING);
+            return false;
+        }
+        return true;
+    }
+    static void Save(){
+        json save;
+        std::filesystem::path savepath = "Reorite JSON";
+        CreateDir(savepath);
+
+        std::ofstream savefile(savepath / "Renderer Configuration.json");
+        if(!savefile){
+            Reorite::msgBoxA("Cannot Create a Save File");
+            return;
+        }
+
+        save["Screen"]["Title"] = Reorite::Window::name;
+        save["Screen"]["Width"] = Reorite::Window::width;
+        save["Screen"]["Height"]= Reorite::Window::height;
+        save["Screen"]["Vsync"] = Reorite::System::Vsync;
+        save["Screen"]["GPU"]   = Reorite::System::GPU;
+
+        savefile << save.dump(4);
+        savefile.close();
+    }
+
+    static void Load(){
+        json load;
+        std::filesystem::path loadpath = "Reorite JSON/Renderer Configuration.json";
+
+        std::ifstream loadfile(loadpath);
+
+        if(!loadfile.is_open()){
+            std::cout << "No Save File Found Creating One" << std::endl;
+            ReoriteSystem::Save();
+            return;
+        }
+
+        loadfile >> load;
+        loadfile.close();
+        Reorite::Window::name  = load["Screen"]["Title"];
+        Reorite::Window::width = load["Screen"]["Width"];
+        Reorite::Window::height= load["Screen"]["Height"];
+        Reorite::System::Vsync = load["Screen"]["Vsync"];
+        Reorite::System::GPU   = load["Screen"]["GPU"];
+    }
+}
